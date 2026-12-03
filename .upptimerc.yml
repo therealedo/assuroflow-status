@@ -19,9 +19,7 @@ sites:
     maxResponseTime: 10000
 
 status-website:
-  # Until the owner verifies assuroflow.com on GitHub and adds the DNS record, the page is served at
-  # https://therealedo.github.io/assuroflow-status/. Then replace the next line with: cname: status.assuroflow.com
-  baseUrl: /assuroflow-status
+  cname: status.assuroflow.com
   name: AssuroFlow status
   logoUrl: https://raw.githubusercontent.com/therealedo/assuroflow-status/master/assets/logo.svg
   favicon: https://raw.githubusercontent.com/therealedo/assuroflow-status/master/assets/logo.svg
@@ -30,7 +28,7 @@ status-website:
   theme: light
   navbar:
     - title: Status
-      href: /assuroflow-status/
+      href: /
     - title: Open AssuroFlow
       href: https://app.assuroflow.com
 
