@@ -1,31 +1,39 @@
-# Change these first
-owner: upptime # Your GitHub organization or username, where this repository lives
-repo: upptime # The name of this repository
+# Upptime configuration for the public status page, https://status.assuroflow.com
+# Copy this file over `.upptimerc.yml` in the GitHub repository therealedo/assuroflow-status.
+# Setup steps: docs/deploy/monitoring/status-page/README.md. Schema: https://upptime.js.org/docs/configuration/
+
+owner: therealedo
+repo: assuroflow-status
+user-agent: therealedo
+# Keep incidents shorter than 15 minutes in the history instead of deleting them.
+skipDeleteIssues: true
 
 sites:
-  - name: Google
-    url: https://www.google.com
-  - name: Wikipedia
-    url: https://en.wikipedia.org
-  - name: Hacker News
-    url: https://news.ycombinator.com
-  - name: Secret Site
-    url: $SECRET_SITE
+  # The same endpoint the Google Cloud uptime check watches ("AssuroFlow app /ready").
+  # /ready answers 200 only when the app and the database both answer.
+  - name: AssuroFlow app
+    slug: app
+    url: https://app.assuroflow.com/ready
+    expectedStatusCodes:
+      - 200
+    maxResponseTime: 10000
 
 status-website:
-  # Add your custom domain name, or remove the `cname` line if you don't have a domain
-  # Uncomment the `baseUrl` line if you don't have a custom domain and add your repo name there
-  cname: demo.upptime.js.org
-  # baseUrl: /your-repo-name
-  logoUrl: https://raw.githubusercontent.com/upptime/upptime.js.org/master/static/img/icon.svg
-  name: Upptime
-  introTitle: "**Upptime** is the open-source uptime monitor and status page, powered entirely by GitHub."
-  introMessage: This is a sample status page which uses **real-time** data from our [GitHub repository](https://github.com/upptime/upptime). No server required — just GitHub Actions, Issues, and Pages. [**Get your own for free**](https://github.com/upptime/upptime)
+  # Until the owner verifies assuroflow.com on GitHub and adds the DNS record, the page is served at
+  # https://therealedo.github.io/assuroflow-status/. Then replace the next line with: cname: status.assuroflow.com
+  baseUrl: /assuroflow-status
+  name: AssuroFlow status
+  logoUrl: https://raw.githubusercontent.com/therealedo/assuroflow-status/master/assets/logo.svg
+  favicon: https://raw.githubusercontent.com/therealedo/assuroflow-status/master/assets/logo.svg
+  introTitle: "AssuroFlow status"
+  introMessage: "Checked every 5 minutes from outside Google Cloud. When something is wrong, updates are posted here."
+  theme: light
   navbar:
     - title: Status
-      href: /
-    - title: GitHub
-      href: https://github.com/$OWNER/$REPO
+      href: /assuroflow-status/
+    - title: Open AssuroFlow
+      href: https://app.assuroflow.com
 
-# Upptime also supports notifications, assigning issues, and more
-# See https://upptime.js.org/docs/configuration
+# Defaults kept: the check runs every 5 minutes, the fastest GitHub allows.
+workflowSchedule:
+  uptime: "*/5 * * * *"
